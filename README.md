@@ -1,6 +1,6 @@
 # Agentic AI LangGraph Tutorials 🤖🦜🔗
 
-A comprehensive, hands-on tutorial series teaching **LangGraph 1.1.9** from beginner to expert level. Build stateful, multi-actor LLM applications, parallel subgraphs, human-in-the-loop workflows, supervisor/swarm multi-agent networks, and production-grade architectures. All tutorials are powered by **NVIDIA NIM** (free tier) — no paid API keys required.
+A comprehensive, hands-on tutorial series teaching **LangGraph 1.1.9** from beginner to expert level. Build stateful, multi-actor LLM applications, parallel subgraphs, human-in-the-loop workflows, supervisor/swarm multi-agent networks, observability with LangSmith & Langfuse, MCP tool servers, A2A agent interoperability, and production-grade architectures. All tutorials are powered by **NVIDIA NIM** (free tier) — no paid API keys required.
 
 ---
 
@@ -147,7 +147,7 @@ jupyter notebook
 
 ## 📓 Notebooks Curriculum & Quick-Tutorial
 
-All notebooks are organized into a logical 10-step sequential curriculum:
+All notebooks are organized into a logical 13-step sequential curriculum:
 
 ### 1. LangGraph Fundamentals & Core Features
 | # | Topic | Key Concept | File Link |
@@ -169,7 +169,16 @@ All notebooks are organized into a logical 10-step sequential curriculum:
 | # | Topic | Key Concept | File Link |
 |---|---|---|---|
 | **09** | Multi-Agent Systems | Supervisor orchestration, Swarm handoffs, transfer tools | [09_multi_agent_systems.ipynb](09_multi_agent_systems.ipynb) |
-| **10** | Observability & Testing | Unit testing graphs, LangGraph SDK & Platform CLI | [10_testing_observability_platform.ipynb](10_testing_observability_platform.ipynb) |
+| **10** | Observability & Testing | Unit testing graphs, LangSmith evals, Platform CLI | [10_testing_observability_platform.ipynb](10_testing_observability_platform.ipynb) |
+
+### 4. Production Observability & Agent Protocols
+| # | Topic | Key Concept | File Link |
+|---|---|---|---|
+| **11** | Observability & Eval with Langfuse | Tracing, Prompt Management, Datasets, LLM-as-a-Judge, OTel | [11_observability_with_langfuse.ipynb](11_observability_with_langfuse.ipynb) |
+| **12** | Model Context Protocol (MCP) | FastMCP servers, MCP Inspector, Streamable HTTP, `MCPAdapter` | [12_mcp_model_context_protocol.ipynb](12_mcp_model_context_protocol.ipynb) |
+| **13** | Agent2Agent Protocol (A2A) | Agent Cards, `a2a-sdk`, JSON-RPC, Multi-turn `input-required`, SSE | [13_a2a_agent2agent_protocol.ipynb](13_a2a_agent2agent_protocol.ipynb) |
+
+> **Runnable Studio Graphs & MCP Server:** Explore standalone graph scripts in `app/` wired via `langgraph.json` (`langgraph dev`), and the FastMCP ticket server in `servers/ticket_server.py`.
 
 ---
 
