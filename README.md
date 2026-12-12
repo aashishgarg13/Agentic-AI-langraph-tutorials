@@ -147,7 +147,7 @@ jupyter notebook
 
 ## 📓 Notebooks Curriculum & Quick-Tutorial
 
-All notebooks are organized into a logical 13-step sequential curriculum:
+All notebooks are organized into a logical 14-step sequential curriculum:
 
 ### 1. LangGraph Fundamentals & Core Features
 | # | Topic | Key Concept | File Link |
@@ -177,6 +177,7 @@ All notebooks are organized into a logical 13-step sequential curriculum:
 | **11** | Observability & Eval with Langfuse | Tracing, Prompt Management, Datasets, LLM-as-a-Judge, OTel | [11_observability_with_langfuse.ipynb](11_observability_with_langfuse.ipynb) |
 | **12** | Model Context Protocol (MCP) | FastMCP servers, MCP Inspector, Streamable HTTP, `MCPAdapter` | [12_mcp_model_context_protocol.ipynb](12_mcp_model_context_protocol.ipynb) |
 | **13** | Agent2Agent Protocol (A2A) | Agent Cards, `a2a-sdk`, JSON-RPC, Multi-turn `input-required`, SSE | [13_a2a_agent2agent_protocol.ipynb](13_a2a_agent2agent_protocol.ipynb) |
+| **14** | Context Engineering & Agentic RAG | Structured outputs, `Runtime` context, `InjectedState`, pruning, `RetryPolicy`, CRAG | [14_context_engineering_and_agentic_rag.ipynb](14_context_engineering_and_agentic_rag.ipynb) |
 
 > **Runnable Studio Graphs & MCP Server:** Explore standalone graph scripts in `app/` wired via `langgraph.json` (`langgraph dev`), and the FastMCP ticket server in `servers/ticket_server.py`.
 
@@ -340,10 +341,27 @@ All notebooks are organized into a logical 13-step sequential curriculum:
 
 ---
 
+### Module 4: Production Observability, Protocols & Context Engineering
+
+#### 11. Observability & Evaluation with Langfuse
+* **Concept**: Instrument LangGraph agents with open-source tracing (`CallbackHandler`, `@observe()`), managed prompts, datasets, A/B experiments, LLM-as-a-judge evaluators, and OpenTelemetry export.
+
+#### 12. Model Context Protocol (MCP)
+* **Concept**: Build standard tool/resource/prompt servers with `FastMCP`, inspect them with the MCP Inspector, and bind remote HTTP or stdio MCP tools directly to a LangGraph agent via `langchain.mcp.MCPAdapter`.
+
+#### 13. Agent2Agent Protocol (A2A)
+* **Concept**: Expose LangGraph agents across framework boundaries via `a2a-sdk` Agent Cards (`/.well-known/agent-card.json`), JSON-RPC tasks, multi-turn `input-required` states, and SSE streaming.
+
+#### 14. Context Engineering, Modern LangGraph APIs & Agentic RAG
+* **Concept**: Harden production agents with `with_structured_output` repair loops, immutable `context_schema` + `Runtime` dependency injection, `InjectedState`, `trim_messages` / `RemoveMessage` pruning, declarative `RetryPolicy`, and Corrective RAG (CRAG).
+
+---
+
 ## 🛠 Technology Stack
 
-* **LangGraph** — Complex stateful graph architectures & workflows (StateGraph, Command, Functional API)
+* **LangGraph** — Complex stateful graph architectures & workflows (`StateGraph`, `Command`, `Runtime`, `RetryPolicy`, Functional API)
 * **NVIDIA NIM** — Fast, free-tier hosted inference endpoints (`ChatNVIDIA`)
-* **LangChain Core** — Underlying base model, prompt, and tool interfaces
-* **Opik / LangSmith** — Production-grade LLM observability, trace monitoring, and dataset testing
+* **LangChain Core** — Underlying base model, prompt, structured output, and tool interfaces
+* **LangSmith & Langfuse** — Production-grade LLM observability, prompt management, trace monitoring, and dataset evaluation
+* **MCP & A2A (`fastmcp`, `a2a-sdk`)** — Open protocols for agent-to-tool and agent-to-agent interoperability
 * **uv & Hatchling** — High-performance python packaging and virtual environment management
