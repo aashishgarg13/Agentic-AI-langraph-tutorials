@@ -147,7 +147,7 @@ jupyter notebook
 
 ## 📓 Notebooks Curriculum & Quick-Tutorial
 
-All notebooks are organized into a logical 14-step sequential curriculum:
+All notebooks are organized into a logical 15-step sequential curriculum — **all 15 notebooks run on the free NVIDIA NIM API tier (`NVIDIA_API_KEY`)**, with no paid LLM keys required:
 
 ### 1. LangGraph Fundamentals & Core Features
 | # | Topic | Key Concept | File Link |
@@ -178,6 +178,7 @@ All notebooks are organized into a logical 14-step sequential curriculum:
 | **12** | Model Context Protocol (MCP) | FastMCP servers, MCP Inspector, Streamable HTTP, `MCPAdapter` | [12_mcp_model_context_protocol.ipynb](12_mcp_model_context_protocol.ipynb) |
 | **13** | Agent2Agent Protocol (A2A) | Agent Cards, `a2a-sdk`, JSON-RPC, Multi-turn `input-required`, SSE | [13_a2a_agent2agent_protocol.ipynb](13_a2a_agent2agent_protocol.ipynb) |
 | **14** | Context Engineering & Agentic RAG | Structured outputs, `Runtime` context, `InjectedState`, pruning, `RetryPolicy`, CRAG | [14_context_engineering_and_agentic_rag.ipynb](14_context_engineering_and_agentic_rag.ipynb) |
+| **15** | Internals, HITL Rules & Shipping | Super-steps, Evaluator-Optimizer, `durability`, semantic store, 4 HITL rules, subgraph persistence, `as_node`, idempotency, `GenericFakeChatModel`, `flow_version` | [15_langgraph_internals_hitl_resilience_and_testing.ipynb](15_langgraph_internals_hitl_resilience_and_testing.ipynb) |
 
 > **Runnable Studio Graphs & MCP Server:** Explore standalone graph scripts in `app/` wired via `langgraph.json` (`langgraph dev`), and the FastMCP ticket server in `servers/ticket_server.py`.
 
@@ -354,6 +355,9 @@ All notebooks are organized into a logical 14-step sequential curriculum:
 
 #### 14. Context Engineering, Modern LangGraph APIs & Agentic RAG
 * **Concept**: Harden production agents with `with_structured_output` repair loops, immutable `context_schema` + `Runtime` dependency injection, `InjectedState`, `trim_messages` / `RemoveMessage` pruning, declarative `RetryPolicy`, and Corrective RAG (CRAG).
+
+#### 15. LangGraph Internals, Advanced HITL, Fault Tolerance & Safe Shipping
+* **Concept**: Master Pregel super-steps, custom reducers, `max_concurrency`, Evaluator-Optimizer loops, `durability` modes, semantic `InMemoryStore`, `version="v2"` `GraphOutput`, tool-level & parallel interrupts + the 4 Rules of Interrupts, `as_node` time travel, subgraph persistence (`None`/`True`/`False`), `ToolRuntime` handoff tools, idempotency keys, `GenericFakeChatModel` slice testing, and `flow_version` backward compatibility.
 
 ---
 
